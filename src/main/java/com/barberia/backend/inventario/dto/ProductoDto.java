@@ -1,13 +1,56 @@
 package com.barberia.backend.inventario.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "Informacion de un producto")
 public class ProductoDto {
 
+    @Schema(
+            description = "Identificador unico",
+            example = "1"
+    )
     private Long idProducto;
+
+    @Schema(
+            description = "Nombre del producto",
+            example = "Cera mate",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String nombre;
+
+    @Schema(
+            description = "Descripcion del producto",
+            example = "Cera para cabello, para generar textura",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String descripcion;
+
+    @Schema(
+            description = "Categoria en la que se clasifica el producto",
+            example = "Cuidado Capilar",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private String categoria;
+
+    @Schema (
+            description = "Precio del producto para el cliente",
+            example = "18000",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private double precioVenta;
+
+    @Schema(
+            description = "Cantidad total que hay de un producto actualmente",
+            example = "20",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Integer stockActual;
+
+    @Schema(
+            description = "Estado en el que se encuentra el producto (activo/inactivo) (true/false)",
+            example = "true",
+            requiredMode = Schema.RequiredMode.REQUIRED
+    )
     private Boolean estado;
 
     public ProductoDto(Long idProducto, String nombre, String descripcion, double precioVenta, String categoria, Integer stockActual, Boolean estado) {
