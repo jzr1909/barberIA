@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RestControllerAdvice
-public class GlobalExceptionHandler {
+public class InicioExceptionHandler {
 
     // Convierte los errores de @Valid en un objeto: campo -> mensaje
     @ExceptionHandler(MethodArgumentNotValidException.class)
