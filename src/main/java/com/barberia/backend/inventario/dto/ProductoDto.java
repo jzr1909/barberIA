@@ -1,6 +1,10 @@
 package com.barberia.backend.inventario.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Schema(description = "Informacion de un producto")
 public class ProductoDto {
@@ -9,6 +13,7 @@ public class ProductoDto {
             description = "Identificador unico",
             example = "1"
     )
+
     private Long idProducto;
 
     @Schema(
@@ -16,6 +21,7 @@ public class ProductoDto {
             example = "Cera mate",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
+    @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
 
     @Schema(
@@ -23,6 +29,7 @@ public class ProductoDto {
             example = "Cera para cabello, para generar textura",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
+    @NotBlank(message = "La descripcion es obligatoria")
     private String descripcion;
 
     @Schema(
@@ -30,27 +37,38 @@ public class ProductoDto {
             example = "Cuidado Capilar",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
+    @NotBlank(message = "La categoria es obligatoria")
     private String categoria;
+
+
 
     @Schema (
             description = "Precio del producto para el cliente",
             example = "18000",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
+    @NotNull(message = "El precio es obligatorio")
+    @Positive(message = "El precio debe ser mayor a 0")
     private double precioVenta;
+
+
 
     @Schema(
             description = "Cantidad total que hay de un producto actualmente",
             example = "20",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
+    @NotNull(message = "El strock actual es obligatorio")
+    @PositiveOrZero(message = "El estock actual no puede ser negativo")
     private Integer stockActual;
+
 
     @Schema(
             description = "Estado en el que se encuentra el producto (activo/inactivo) (true/false)",
             example = "true",
             requiredMode = Schema.RequiredMode.REQUIRED
     )
+    @NotNull(message = "El estado es obligatorio")
     private Boolean estado;
 
     public ProductoDto(Long idProducto, String nombre, String descripcion, double precioVenta, String categoria, Integer stockActual, Boolean estado) {

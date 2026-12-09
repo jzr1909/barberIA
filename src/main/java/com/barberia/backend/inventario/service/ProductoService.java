@@ -59,9 +59,10 @@ public class ProductoService {
 
         Producto productoEntity = convertToEntity(existingProducto);
         Producto savedEntity = productoRepository.save(productoEntity);
+        ProductoDto productoDto1 = convertToDto(savedEntity);
 
 
-        return existingProducto;
+        return productoDto1;
 
     }
 

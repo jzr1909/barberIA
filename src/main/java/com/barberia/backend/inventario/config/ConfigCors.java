@@ -14,7 +14,7 @@ public class ConfigCors {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**") // Aplica para todas las rutas de tu API
-                        .allowedOrigins("http://127.0.0.1:62933") // El origen de tu Live Server
+                        .allowedOriginPatterns("http://127.0.0.1:*") // El origen de tu Live Server
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // Métodos permitidos (incluyendo OPTIONS para el preflight)
                         .allowedHeaders("*"); // Permite todos los encabezados (como Content-Type)
             }

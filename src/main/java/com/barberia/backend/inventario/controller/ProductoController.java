@@ -2,16 +2,16 @@ package com.barberia.backend.inventario.controller;
 
 
 import com.barberia.backend.inventario.dto.ProductoDto;
-import com.barberia.backend.inventario.repository.ProductoRepository;
 import com.barberia.backend.inventario.service.ProductoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.Parameters;
+
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -26,11 +26,11 @@ import java.util.List;
 )
 public class ProductoController {
 
-    private final ProductoRepository productoRepository;
+
     private final ProductoService productoService;
 
-    public ProductoController(ProductoRepository productoRepository, ProductoService productoService) {
-        this.productoRepository = productoRepository;
+    public ProductoController( ProductoService productoService) {
+
         this.productoService = productoService;
     }
 
@@ -43,10 +43,6 @@ public class ProductoController {
             @ApiResponse(
                     responseCode = "200",
                     description = "Lista de productos obtenida correctamente"
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Error interno del servidor"
             )
     })
 
@@ -66,7 +62,7 @@ public class ProductoController {
                     responseCode = "200",
                     description = "Producto encontrado",
                     content = @Content(
-                            mediaType = "applicattion/json",
+                            mediaType = "application/json",
                             schema = @Schema(implementation = ProductoDto.class)
 
                     )
@@ -122,7 +118,7 @@ public class ProductoController {
                     )
 
             )
-            @RequestBody ProductoDto productoDto){
+            @Valid @RequestBody ProductoDto productoDto){
 
         ProductoDto guardado = productoService.saveProducto(productoDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(guardado);
@@ -143,14 +139,26 @@ public class ProductoController {
             @ApiResponse(
                     responseCode = "404",
                     description = "Producto no encontrado"
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Los datos enviados son inválidos"
             )
+
     })
     @PutMapping("/{id}")
-    public ResponseEntity <ProductoDto> updateProducto (@PathVariable Long id, @RequestBody ProductoDto productoDto){
+    public ResponseEntity <ProductoDto> updateProducto (
+            @Parameter(
+                    description = "Identificador unico del producto",
+                    example = "1",
+                    required = true
+            )
+            @PathVariable Long id,
+            @Valid @RequestBody ProductoDto productoDto){
 
         ProductoDto existingProducto = productoService.getProductById(id);
         if(existingProducto == null){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+            return ResponseEntity.notFound().build();
         }
 
         ProductoDto correctUpdate = productoService.updateProducto(existingProducto, productoDto);
@@ -177,7 +185,14 @@ public class ProductoController {
             )
     })
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletPersona(@PathVariable Long id){
+    public ResponseEntity<Void> deletePersona(
+            @Parameter(
+                    description = "Identificador único del producto",
+                    example = "1",
+                    required = true
+
+            )
+            @PathVariable Long id){
 
         ProductoDto productoDto = productoService.getProductById(id);
 
