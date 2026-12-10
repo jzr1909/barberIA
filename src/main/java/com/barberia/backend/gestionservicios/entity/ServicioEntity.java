@@ -1,4 +1,3 @@
-
 package com.barberia.backend.gestionservicios.entity;
 
 import jakarta.persistence.*;

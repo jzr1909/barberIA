@@ -52,7 +52,7 @@ public class ServicioController {
                 servicioService.listarServicios(activo, nombre));
     }
 
-    // Buscar servicio por ID
+
     @GetMapping("/{id}")
     @Operation(
             summary = "Buscar servicio por ID",
@@ -70,7 +70,7 @@ public class ServicioController {
                 servicioService.obtenerPorId(id));
     }
 
-    // Registrar servicio (RF14)
+
     @PostMapping
     @Operation(
             summary = "Registrar servicio",
@@ -88,7 +88,7 @@ public class ServicioController {
         return ResponseEntity.status(HttpStatus.CREATED).body(creado);
     }
 
-    // Actualizar servicio (RF16)
+
     @PutMapping("/{id}")
     @Operation(
             summary = "Actualizar servicio",
@@ -108,7 +108,7 @@ public class ServicioController {
                 servicioService.actualizarServicio(id, servicio));
     }
 
-    // Inactivar y reactivar servicio (RF17)
+
     @PatchMapping("/{id}")
     @Operation(
             summary = "Cambiar estado del servicio",
@@ -128,7 +128,7 @@ public class ServicioController {
                 servicioService.actualizarParcialmente(id, cambios));
     }
 
-    // Eliminar servicio
+
     @DeleteMapping("/{id}")
     @Operation(
             summary = "Eliminar servicio",
