@@ -1,4 +1,4 @@
-package com.barberia.backend.model;
+package com.barberia.backend.agenda.model;
 
 public enum EstadoCita {
     PENDIENTE,

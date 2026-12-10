@@ -1,8 +1,10 @@
-package com.barberia.backend.service;
+package com.barberia.backend.agenda.service;
 
-import com.barberia.backend.dto.*;
-import com.barberia.backend.model.*;
-import com.barberia.backend.repository.CitaRepository;
+import com.barberia.backend.agenda.dto.CitaRequestDTO;
+import com.barberia.backend.agenda.dto.ReprogramarCitaDTO;
+import com.barberia.backend.agenda.model.Cita;
+import com.barberia.backend.agenda.model.EstadoCita;
+import com.barberia.backend.agenda.repository.CitaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

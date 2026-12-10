@@ -1,8 +1,8 @@
-package com.barberia.backend.repository;
+package com.barberia.backend.agenda.repository;
 
 
-import com.barberia.backend.model.Cita;
-import com.barberia.backend.model.EstadoCita;
+import com.barberia.backend.agenda.model.Cita;
+import com.barberia.backend.agenda.model.EstadoCita;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
