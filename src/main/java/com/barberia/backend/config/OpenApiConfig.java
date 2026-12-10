@@ -12,8 +12,8 @@ public class OpenApiConfig {
     public OpenAPI configuarOpenApi(){
         return new OpenAPI()
                 .info(new Info()
-                        .title("Api de Gestion de Inventario")
-                        .description("API REST para administrar inventario")
+                        .title("API Barbería - Documentación General")
+                        .description("API REST general del sistema: Gestion de Inventario, Ventas, Gestion de Agenda y Reservas, Gestion de Servicios, Usuarios y de Barberos")
                         .version("1.0.0"));
     }
 }
