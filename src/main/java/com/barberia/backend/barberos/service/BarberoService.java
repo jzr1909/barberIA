@@ -1,11 +1,13 @@
+
 package com.barberia.backend.barberos.service;
 
 import com.barberia.backend.barberos.entity.Barbero;
 import com.barberia.backend.barberos.repository.BarberoRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class BarberoService {
@@ -23,8 +25,12 @@ public class BarberoService {
     }
 
     // Buscar barbero por ID
-    public Optional<Barbero> buscarBarbero(Long id) {
-        return barberoRepository.findById(id);
+    public Barbero buscarBarbero(Long id) {
+        return barberoRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "No se encontró el barbero con ID: " + id
+                ));
     }
 
     // Listar todos los barberos
@@ -34,12 +40,28 @@ public class BarberoService {
 
     // Actualizar barbero
     public Barbero actualizarBarbero(Long id, Barbero barbero) {
+
+        if (!barberoRepository.existsById(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No se encontró el barbero con ID: " + id
+            );
+        }
+
         barbero.setId(id);
         return barberoRepository.save(barbero);
     }
 
     // Eliminar barbero
     public void eliminarBarbero(Long id) {
+
+        if (!barberoRepository.existsById(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "No se encontró el barbero con ID: " + id
+            );
+        }
+
         barberoRepository.deleteById(id);
     }
 }

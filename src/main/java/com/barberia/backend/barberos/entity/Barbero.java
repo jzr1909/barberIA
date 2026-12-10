@@ -1,31 +1,41 @@
+
 package com.barberia.backend.barberos.entity;
 
 import jakarta.persistence.*;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 @Entity
 @Table(name = "barbero")
+@Schema(description = "Entidad que representa la información de un barbero registrado en el sistema.")
 public class Barbero {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(description = "Identificador único del barbero.", example = "1")
     private Long id;
 
     @Column(length = 50)
+    @Schema(description = "Nombre del barbero.", example = "Carlos")
     private String nombre;
 
     @Column(length = 50)
+    @Schema(description = "Apellido del barbero.", example = "Ramírez")
     private String apellido;
 
     @Column(unique = true, length = 20)
+    @Schema(description = "Número de documento del barbero.", example = "1098765432")
     private String documento;
 
     @Column(length = 20)
+    @Schema(description = "Número de teléfono de contacto.", example = "3001234567")
     private String telefono;
 
     @Column(length = 100)
+    @Schema(description = "Correo electrónico del barbero.", example = "carlos@gmail.com")
     private String correo;
 
     @Column(length = 20)
+    @Schema(description = "Estado actual del barbero.", example = "Activo")
     private String estado;
 
     public Barbero() {
